@@ -1,0 +1,39 @@
+
+class Vehicle:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+
+    def start(self):
+        print(f"{self.brand} {self.model} is starting.")
+
+
+class Truck(Vehicle):
+    def __init__(self, brand, model, load_capacity):
+        super().__init__(brand, model)
+        self.load_capacity = load_capacity
+        self.current_load = 0
+
+    def load(self, weight):
+        try:
+            if weight <= 0:
+                raise ValueError("Weight must be greater than 0")
+
+            if self.current_load + weight > self.load_capacity:
+                raise ValueError("Load exceeds truck capacity!")
+
+            self.current_load += weight
+            print(f"Loaded {weight} kg. Current load: {self.current_load} kg")
+
+        except ValueError as e:
+            print("Error:", e)
+
+
+
+truck1 = Truck("Toyota", "Dyna", 5000)
+
+truck1.start()
+
+truck1.load(2000)
+truck1.load(2500)
+truck1.load(1000)  
